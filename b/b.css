@@ -43,20 +43,58 @@ h1{font-size:min(8.4vw,12svh);margin:0;font-weight:550;letter-spacing:-.07em;lin
 .parts{font-size:15px}
 .lab .description{max-width:42em;min-height:3em;font-size:17px}
 .lab small{color:#a3b6c9}
-#road{padding-inline:var(--pad);margin:0;background:#edf1f5;color:#101a25}
-#road .heading{margin-bottom:4vw;gap:5vw}
-#road p{max-width:24em;font-size:clamp(17px,1.4vw,23px)}
-.compare{position:relative;border-radius:16px;overflow:hidden;--cut:50%}
-.compare img{width:100%}
-.compare img+img,.compare input,.divider{position:absolute;inset:0}
-.compare img+img{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
-.divider{left:var(--cut);width:2px;background:white;display:grid;place-items:center;justify-content:center}
-.divider span{background:white;border-radius:100%;display:grid;place-items:center;width:56px;height:56px;font-size:22px}
-.compare input{height:100%;width:100%;opacity:0;cursor:ew-resize;margin:0;padding:0}
-.compare:focus-within{outline:3px solid #ffae40}
-.choices{display:flex;justify-content:space-between;margin-top:20px}
-.choices button{font-size:clamp(20px,2.4vw,38px);font-weight:650;letter-spacing:-.04em}
-.choices span{font-size:.65em;font-weight:500;color:#435a70}
+#road{
+ position:relative;isolation:isolate;overflow:hidden;text-align:center;
+ background:var(--bg);padding:clamp(56px,7svh,104px) 0 36px;
+}
+.road-heading{position:relative;z-index:1;padding-inline:5vw;pointer-events:none}
+.road-heading p{margin:16px auto 0;color:#b7c7d7;font-size:clamp(16px,1.32vw,23px)}
+.compare{
+ position:relative;container-type:inline-size;--cut:50%;--position:50cqw;--grip:28px;
+ height:clamp(320px,min(39vw,52svh),820px);margin:0 auto;
+}
+.exposure{
+ position:absolute;inset:-24% 0 -4%;pointer-events:none;container-type:size;overflow:hidden;
+ mask-image:linear-gradient(transparent 11%,black 32%,black 69%,transparent 100%);
+}
+.road-photo{position:absolute;top:54%;left:50%;translate:-50% -54%;width:max(100cqw,177.78cqh);aspect-ratio:16/9}
+.road-photo img{position:absolute;inset:0;width:100%;height:100%}
+.road-photo:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(180deg,var(--bg) 11%,transparent 26%,transparent 87%,var(--bg) 94%),
+ radial-gradient(ellipse 44% 16% at 96% 35%,var(--bg) 79%,transparent 100%);
+}
+.exposure img+img{clip-path:inset(0 calc(50% + 50cqw - var(--position)) 0 0)}
+.exposure:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(90deg,var(--bg),transparent 24%,transparent 76%,var(--bg)),
+ linear-gradient(180deg,var(--bg) 4%,transparent 35%,transparent 64%,var(--bg) 100%);
+}
+.divider{
+ position:absolute;top:12%;bottom:6%;width:2px;left:var(--cut);translate:-50% 0;
+ background:linear-gradient(transparent,#fff 24%,white 73%,transparent);
+ box-shadow:0 0 8px #0002;pointer-events:none;
+}
+.divider span{
+ display:grid;place-items:center;position:absolute;top:51%;translate:-50% -50%;
+ left:1px;
+ width:calc(var(--grip)*2);aspect-ratio:1;border-radius:50%;
+ color:white;background:#0d1b29eb;border:1.5px solid #fffe;box-shadow:0 4px 20px #0004;
+ transition:background .2s;
+}
+.divider span svg{width:28px;height:24px}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;padding:0;touch-action:pan-y}
+.compare:focus-within .divider span,.compare:hover .divider span{background:#172f44}
+.compare:has(:focus-visible) .divider span{outline:3px solid var(--accent);outline-offset:3px}
+.choices{
+ position:relative;display:flex;width:fit-content;margin:-2vh auto 0;gap:3px;
+ border-radius:60px;border:1px solid #ffffff38;padding:5px;background:#101a25;
+}
+.choices button{font-size:clamp(15px,1.18vw,20px);font-weight:600;padding:13px 24px;border-radius:36px;letter-spacing:-.02em}
+.choices i{display:block;width:13px;height:13px;border-radius:50%;background:#ffbb72;box-shadow:inset 0 0 0 1px #a96c3530}
+.choices button:last-child i{background:#a9d8ff;box-shadow:inset 0 0 0 1px #468dc050}
+.road-source{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:#a0b2c4;margin-top:20px}
+.road-source svg{width:14px;height:14px}
 .gallery{padding-top:8vw}
 #advice{font-size:14px;color:#b4d8f9}
 #quote{padding-block:24px}
@@ -86,11 +124,13 @@ h1{font-size:11.7vw}
 .lab .description{min-height:4.6em;font-size:15px}
 .lab{padding:95px 3% 4vh}
 .lab>p{font-size:15px;max-width:24em}
-#road .heading{display:block}
-#road p{margin:20px 0}
-.compare{border-radius:8px}
-.divider span{width:36px;height:36px;font-size:16px}
-.choices button{flex-direction:column;gap:2px}
+#road{padding:46px 0 24px}
+.road-heading h2{font-size:clamp(33px,9vw,48px);max-width:11em;margin:auto}
+.road-heading p{max-width:22em;font-size:15px;text-wrap:balance}
+.compare{height:clamp(285px,46svh,450px);--grip:23px}
+.choices button{font-size:clamp(13px,3.7vw,16px);padding:12px 3.4vw;gap:6px}
+.choices i{width:10px;height:10px}
+.road-source{font-size:13px}
 }
 @media(max-height:560px) and (orientation:landscape){
 .title{top:21%}.title h1{font-size:9vh}.title p{font-size:13px;margin-top:0}

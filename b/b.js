@@ -178,12 +178,32 @@ function recommend(){
 }
 symptom.onchange=recommend;
 
-const slider=$('.compare input');
-slider.oninput=()=>$('.compare').style.setProperty('--cut',slider.value+'%');
-$$('.choices button').forEach((button,i)=>button.onclick=()=>{
- slider.value=i?0:100;
- slider.oninput();
-});
+const compare=$('.compare'), slider=$('input',compare), grip=$('.divider span',compare);
+const choices=$$('.choices button');
+let sweep=0;
+function paintCut(value){
+ compare.style.setProperty('--cut',value+'%');
+ compare.style.setProperty('--position',value+'cqw');
+ grip.style.left='clamp(calc(var(--grip) + 6px - '+value+'cqw),1px,calc('+(100-value)+'cqw - var(--grip) - 6px))';
+}
+function setComparison(value,animate){
+ cancelAnimationFrame(sweep);
+ const from=parseFloat(compare.style.getPropertyValue('--cut')||'50');
+ slider.value=value;
+ slider.setAttribute('aria-valuetext',value+'% тёплого света, '+(100-value)+'% холодного');
+ choices.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===(value===100?0:value===0?2:1))));
+ if(!animate||reduced.matches||from===value){paintCut(value);return}
+ const start=performance.now();
+ function step(now){
+  const t=Math.min(1,Math.max(0,(now-start)/420));
+  paintCut(from+(value-from)*(1-Math.pow(1-t,3)));
+  if(t<1)sweep=requestAnimationFrame(step);
+ }
+ sweep=requestAnimationFrame(step);
+}
+slider.oninput=()=>setComparison(+slider.value,false);
+choices.forEach((button,i)=>button.onclick=()=>setComparison([100,50,0][i],true));
+setComparison(+slider.value,false);
 const scene=$('.scene'), night=$('#night'), lab=$('.lab'), screenBox=$('.screen');
 function select(group,index){
  $$(group+' button').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(index===i)));
