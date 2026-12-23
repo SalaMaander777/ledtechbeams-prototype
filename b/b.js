@@ -211,36 +211,84 @@ $$('.parts button').forEach((btn,i)=>btn.onclick=()=>{
  model?.choose(i);
 });
 const clamp=x=>Math.min(1,Math.max(0,x));
-let queued=false;
-function move(){
- queued=false;
- const p=clamp(scrollY/($('#top').offsetHeight-screenBox.offsetHeight));
- const enter=reduced.matches?Number(p>.5):clamp((p-.39)/.28);
- header.classList.toggle('solid',scrollY>50);
- const t=reduced.matches?0:clamp(p/.68);
- const zoom=t*t;
- scene.style.transform='translate('+(-.1758*scene.clientWidth*zoom)+'px,'+(-.117*screenBox.clientHeight*zoom)+'px) scale('+Math.pow(9,zoom)+')';
+// Smooth the camera only. The document and anchor links scroll natively.
+const title=$('.title'), dock=$('.dock'), moduleBox=$('.model');
+const compact=matchMedia('(pointer:coarse), (max-width: 800px)');
+const smooth=x=>{const v=clamp(x); return v*v*(3-2*v)};
+let distance, rise, position, target, frame=0, lastTime=0, active, solid;
+function draw(p){
+ const enter=reduced.matches?Number(p>.5):smooth((p-.37)/.30);
+ const showLab=enter>.55;
+ if(active!==showLab){
+  active=showLab;
+  lab.style.pointerEvents=active?'auto':'none';
+  night.inert=active;
+  lab.inert=!active;
+ }
+ // Reuse the existing WebGL frame. Only direct interactions need a new render.
+ if(enter>0){
+  const approach=reduced.matches?0:1-smooth((p-.37)/.63);
+  moduleBox.style.transform=approach
+    ? 'scale('+(1+approach*(compact.matches ? .29 : .54))+') rotate('+(-9*approach)+'deg)'
+    : 'none';
+ }
+ if(enter<1){
+  const zoom=reduced.matches?0:smooth(p/.70);
+  const scale=1+(compact.matches?2.1:3.8)*zoom*zoom;
+  scene.style.transform='translate3d('+(-17.58*zoom)+'%,'+(-rise*zoom)+'px,0) scale('+scale+')';
+  title.style.opacity=dock.style.opacity=reduced.matches?1:1-smooth(p/.32);
+ }
  night.style.opacity=1-enter;
  lab.style.opacity=enter;
- lab.style.pointerEvents=enter>.6?'auto':'none';
- night.inert=enter>.6;
- lab.inert=enter<=.6;
- for(const el of $$('.title,.dock'))el.style.opacity=reduced.matches?1:1-clamp(p*4);
- model?.scroll(reduced.matches?1:clamp((p-.42)/.58));
 }
-function request(){if(!queued)requestAnimationFrame(move);queued=true}
-addEventListener('scroll',request,{passive:true});
-addEventListener('resize',request);
-reduced.addEventListener('change',request);
-move();
-import('./optics.js').then(({build})=>{
+function tick(now){
+ frame=0;
+ const elapsed=lastTime?Math.min(40,now-lastTime):16;
+ lastTime=now;
+ const delta=target-position;
+ // Time-based smoothing behaves consistently on 60 Hz and 120 Hz displays.
+ if(reduced.matches || Math.abs(delta)<.0006 || scrollY>distance+rise*8.55){
+  position=target;
+ }else{
+  position+=delta*(1-Math.exp(-elapsed/(compact.matches?52:78)));
+  frame=requestAnimationFrame(tick);
+ }
+ draw(position);
+}
+function track(){
+ const y=scrollY;
+ if(solid!==(y>50)){
+  solid=y>50;
+  header.classList.toggle('solid',solid);
+ }
+ target=clamp(y/distance);
+ if(!frame && target!==position){
+  lastTime=0;
+  frame=requestAnimationFrame(tick);
+ }
+}
+function measure(){
+ const height=screenBox.offsetHeight;
+ distance=Math.max(1,$('#top').offsetHeight-height);
+ rise=.117*height;
+ if(frame)cancelAnimationFrame(frame);
+ frame=0;
+ position=clamp(scrollY/distance);
+ track();
+ draw(position);
+}
+addEventListener('scroll',track,{passive:true});
+new ResizeObserver(measure).observe(screenBox);
+reduced.addEventListener('change',measure);
+measure();
+import('./optics.js?v=2').then(({build})=>{
  model=build($('.model'),reduced);
  model.choose(part);
- move();
+
 }).catch(()=>{
  const img=$('.model img');
  const renderView=()=>{ img.src=part?'open.webp':'closed.webp'; img.alt=part?'Схема деталей модуля':'Модуль в сборе' };
- model={choose:renderView,scroll:()=>{}};
+ model={choose:renderView};
  renderView();
  $('.lab small').textContent='Упрощённая схема модуля';
  $('.description').textContent='Выберите деталь, чтобы узнать её назначение.';

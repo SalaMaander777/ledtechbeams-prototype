@@ -1,7 +1,7 @@
 import * as T from './three.js';
 export function build(container,reduced){
  const renderer=new T.WebGLRenderer({alpha:true,antialias:true});
- renderer.setPixelRatio(Math.min(2,devicePixelRatio));
+ 
  const scene=new T.Scene(), camera=new T.PerspectiveCamera(29,1,.05,100);
  camera.position.set(0,0,10);
  const all=new T.Group();
@@ -75,14 +75,16 @@ export function build(container,reduced){
  ring(lens,rim,.76,.02,1.18);
  mesh(lens,new T.SphereGeometry(.917,80,48,0,Math.PI*2,0,Math.PI/2),glass,0,0,1.19).rotation.x=Math.PI/2;
  lens.children.at(-1).scale.y=.57;
- let progress=1,selected=0,spread=0,angle=0,frame=0,drag=0,start;
- function draw(){
+ let selected=0,spread=0,angle=-1.1,frame=0,drag=0,start,previous=0;
+ function draw(now){
  frame=0;
+ const dt=previous ? Math.min(50,now-previous) : 16;
+ previous=now;
  const delta=Number(selected>0)-spread;
- spread+=reduced.matches?delta:delta*.115;
- const dest=-1.1*progress+.09*spread+drag;
- angle+=reduced.matches?dest-angle:(dest-angle)*.14;
- all.rotation.set(.19*progress,angle,-.09*progress);
+ spread+=reduced.matches?delta:delta*(1-Math.exp(-dt/125));
+ const dest=-1.1+.09*spread+drag;
+ angle+=reduced.matches?dest-angle:(dest-angle)*(1-Math.exp(-dt/70));
+ all.rotation.set(.19,angle,-.09);
  const portrait=container.clientHeight>container.clientWidth;
  const tilt=portrait ? Math.min(.94,Math.atan(container.clientHeight/container.clientWidth)-.12)*spread : 0;
  all.quaternion.premultiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),tilt));
@@ -95,9 +97,10 @@ export function build(container,reduced){
   const active=[-1,4,1,0][selected]===i;
   g.scale.setScalar(active?1+.15*spread:1);
  });
- all.scale.setScalar(1+(1-progress)*2.5);
+
  renderer.render(scene,camera);
  if(Math.abs(delta)>.001||Math.abs(dest-angle)>.001)request();
+ else previous=0;
  }
  function request(){if(!frame)frame=requestAnimationFrame(draw)}
  const canvas=renderer.domElement;
@@ -105,9 +108,17 @@ export function build(container,reduced){
  canvas.onpointerdown=e=>{start=[e.clientX,drag];canvas.setPointerCapture(e.pointerId)};
  canvas.onpointermove=e=>{if(start){drag=start[1]+(e.clientX-start[0])*.011;request()}};
  canvas.onlostpointercapture=()=>start=null;
- function resize(){renderer.setSize(container.clientWidth,container.clientHeight,false);request()}
+ let w=0,h=0;
+ function resize(){
+  const width=container.clientWidth,height=container.clientHeight;
+  if(!width||!height||(w===width&&h===height))return;
+  w=width;h=height;
+  const ratio=Math.min(devicePixelRatio,matchMedia('(pointer:coarse)').matches?1.5:2,Math.sqrt(1450000/(w*h)));
+  renderer.setDrawingBufferSize(w,h,ratio);
+  request();
+ }
  new ResizeObserver(resize).observe(container);
  container.replaceChildren(canvas);
  resize();
- return {choose(i){selected=i;drag=0;request()},scroll(p){if(progress!==p){progress=p;request()}}};
+ return {choose(i){selected=i;drag=0;request()}};
 }

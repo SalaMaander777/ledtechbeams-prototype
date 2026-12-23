@@ -11,15 +11,15 @@ section:not(#top){scroll-margin-top:70px}
 #night,.lab,.scene,#night:after,.scene img,.title,.dock{position:absolute}
 #night,.lab,#night:after{inset:0}
 #night{background:#142738;overflow:hidden}
-.scene{width:max(100vw,177.69svh);aspect-ratio:1672/941;top:61.7%;left:50%;translate:-50% -61.7%;transform-origin:67.58% 61.7%;container-type:inline-size}
+.scene{width:max(100vw,177.69svh);aspect-ratio:1672/941;top:61.7%;left:50%;translate:-50% -61.7%;transform-origin:67.58% 61.7%;will-change:transform;isolation:isolate}
 .scene img{width:100%;height:100%}
 #night:after{content:'';background:linear-gradient(#020d1baa,transparent 38%,transparent 77%,#020810df);pointer-events:none}
 .left{left:32.34%}.right{left:67.58%}
-.bulb,.pool{position:absolute;translate:-50% -50%;mix-blend-mode:screen;transition:opacity .45s,scale .6s var(--curve)}
+.bulb,.pool{position:absolute;translate:-50% -50%;transition:opacity .45s,scale .6s var(--curve)}
 .bulb{width:38%;height:45%;top:61.7%;background:radial-gradient(ellipse 3.6% 3.5%,white 20%,#ecfcff 45%,transparent),radial-gradient(ellipse 19% 16%,#fff 1%,#b3dcffbb 17%,#7ec5ff44 52%,transparent),radial-gradient(ellipse 50% 1%,#d6efffcc,transparent),radial-gradient(ellipse closest-side,#66aaff5c,transparent)}
-.pool{top:94%;height:21%;width:24%;background:radial-gradient(ellipse closest-side,#ddf8ffac,#aedfff40 60%,transparent);filter:blur(6px)}
+.pool{top:94%;height:21%;width:24%;background:radial-gradient(ellipse closest-side,#ddf8ffac,#aedfff40 60%,transparent);}
 [data-mode="0"] :is(.bulb,.pool){opacity:0;scale:.3}
-[data-mode="2"] .bulb{scale:2;filter:brightness(1.6)}
+[data-mode="2"] .bulb{scale:2;opacity:1}
 [data-mode="2"] .pool{scale:1.7}
 .title,.dock{z-index:1;left:0;right:0;text-align:center}
 .title{top:15.8%}
@@ -28,7 +28,7 @@ h1{font-size:min(8.4vw,12svh);margin:0;font-weight:550;letter-spacing:-.07em;lin
 .dock{bottom:4%;display:grid;align-items:center;grid-template-columns:1fr auto 1fr;font-size:15px}
 .dock a:first-child{justify-self:start}
 .dock a:last-child{justify-self:end}
-.modes,.parts{gap:2px;border:1px solid #ffffff42;background:#101a25b8;backdrop-filter:blur(18px);border-radius:60px;padding:5px}
+.modes,.parts{gap:2px;border:1px solid #ffffff42;background:#101a25b8;border-radius:60px;padding:5px}
 .modes button,.parts button{padding:13px 22px;border-radius:44px;font-weight:600;transition:background .3s,color .3s}
 .modes svg{width:25px;height:22px}
 [aria-pressed=true]{background:#f5f9fc;color:#060c13}
@@ -111,4 +111,14 @@ h1{font-size:11.7vw}
 }
 @media(max-width:390px){
 .parts button{padding-inline:2.55vw}
+}
+
+/* Avoid blurring the moving background in the fixed header. */
+header.solid{backdrop-filter:none;background:#080d14f5}
+.screen{contain:paint}
+.model{isolation:isolate}
+.lab h2,.lab>p,.lab small{position:relative;z-index:1}
+@media (pointer:coarse), (max-width:800px){
+ .screen{overflow:clip}
+ .modes,.parts{background:#101a25e6}
 }
