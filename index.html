@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#040608">
+  <title>LEDTECHBEAMS — студия автосвета и детейлинга в Звенигороде</title>
+  <meta name="description" content="Установка линз, ремонт, полировка и защита фар в Звенигороде. Собственные модули MATRIX BI-LED.">
+  <link rel="icon" href="assets/icon.webp">
+  <link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/m5.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M3 4.5C3 3.6 3.6 3 4.5 3H8l2.1 5.1-2.4 2a14.4 14.4 0 0 0 6.2 6.2l2-2.4L21 16v3.5c0 .9-.6 1.5-1.5 1.5C11 21 3 13 3 4.5Z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+  <symbol id="beam" viewBox="0 0 32 24"><path d="M15 4c8 0 15 3 15 8s-7 8-15 8c-3 0-3-16 0-16ZM9 5 2 8m7 2-7 3m7 2-7 3"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20"/></symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="brand"><img src="assets/logo.webp" alt="LEDTECHBEAMS" width="650" height="94"></a>
+    <nav id="menu" aria-label="Главное меню">
+      <a href="#services">Услуги</a><a href="#works">Наши работы</a><a href="#matrix">MATRIX BI-LED</a><a href="#about">О студии</a><a href="#contacts">Контакты</a>
+    </nav>
+    <a class="call" href="tel:+79300352075" aria-label="Позвонить +7 930 035-20-75"><svg><use href="#phone"/></svg><span>+7 (930) 035-20-75</span></a>
+    <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
+  </div>
+</header>
+<main>
+  <section id="top" class="hero">
+    <div class="stage" aria-hidden="true">
+      <div class="car">
+        <img src="assets/m5.webp" data-source="render" data-subject="Свет фар" alt="" width="1672" height="941" fetchpriority="high">
+        <svg class="shade" viewBox="0 0 1672 941" fill="none">
+          <defs>
+            <radialGradient id="shadow"><stop stop-color="#00050a" stop-opacity=".9"/><stop offset="1" stop-color="#00050a" stop-opacity="0"/></radialGradient>
+            <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+          </defs>
+          <ellipse fill="url(#shadow)" cx="555" cy="522" rx="900" ry="205"/>
+          <path fill="#020508" opacity=".52" d="M927 437Q935 416 1000 409L1518 334Q1631 309 1652 379L1533 530Q1496 566 1360 562L925 562Z" filter="url(#soft)"/>
+          <ellipse fill="url(#shadow)" cx="1400" cy="436" rx="136" ry="93"/>
+          <ellipse fill="#090e14" opacity=".8" cx="1401" cy="438" rx="52" ry="43" filter="url(#soft)"/>
+          <path stroke="#141b21" stroke-width="25" opacity=".93" filter="url(#soft)" d="M951 536L1142 530Q1169 530 1186 508L1258 426M1235 532L1453 525Q1492 526 1513 499L1604 380"/>
+        </svg>
+        <svg class="running-light" viewBox="0 0 1672 941">
+          <path pathLength="1" d="M967 535L1142 530Q1169 530 1186 508L1244 441"/>
+          <path pathLength="1" d="M1254 531L1453 525Q1492 526 1513 499L1590 397"/>
+        </svg>
+        <div class="flare"></div>
+      </div>
+    </div>
+    <div class="wrap hero-inner">
+      <div class="intro">
+        <a href="#contacts" class="place"><svg><use href="#pin"/></svg>Звенигород, Московская область</a>
+        <h1><span><b>Автосвет</b></span> <span><b>и детейлинг</b></span></h1>
+        <p>Устанавливаем линзы BI-LED, ремонтируем<br class="wide"> и защищаем фары вашего автомобиля.</p>
+        <button class="cta" data-quote>Рассчитать стоимость<svg><use href="#ne"/></svg></button>
+      </div>
+      <div class="controls">
+        <a href="#services" class="scroll"><span class="circle"><svg><use href="#down"/></svg></span>К услугам</a>
+        <button class="switch" role="switch" aria-checked="true" aria-label="Свет фар"><svg><use href="#beam"/></svg>Свет фар<span></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block services" id="services">
+    <h2>Услуги студии</h2>
+    <div class="split">
+      <div class="service-photo frame" data-reveal><img src="assets/repair.webp" loading="lazy" alt="Мастера студии работают с оптикой автомобиля"></div>
+      <div class="rows">
+        <details data-img="lens"><summary>Установка линз</summary><p>Подбираем и устанавливаем светодиодные, ксеноновые или галогенные модули в рефлекторные фары.</p></details>
+        <details data-img="modules"><summary>Замена штатной оптики</summary><p>Меняем выгоревшие линзы. Для адаптивных фар подбираем модули с учётом штатных режимов света.</p></details>
+        <details data-img="light"><summary>Защита фар плёнкой</summary><p>Оклеиваем стёкла фар прозрачной полиуретановой плёнкой для защиты от песка и мелких камней.</p></details>
+        <details data-img="repair"><summary>Ремонт фар</summary><p>Восстанавливаем корпуса и крепления, меняем повреждённые стёкла и ремонтируем ходовые огни.</p></details>
+        <details data-img="meter"><summary>Устранение запотевания</summary><p>Находим причину попадания влаги, разбираем фару и восстанавливаем герметичность.</p></details>
+        <details data-img="bmw"><summary>Полировка</summary><p>Полируем кузов, фары и фонари. Восстанавливаем прозрачность помутневших стёкол оптики.</p></details>
+        <details data-img="assembly"><summary>Тюнинг фар</summary><p>Меняем внешний вид оптики, красим маски фар и проектируем детали под конкретный автомобиль.</p></details>
+        <details data-img="lamp"><summary>Ходовые огни</summary><p>Устанавливаем светодиодные дневные ходовые огни и восстанавливаем штатные.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery block" id="works">
+    <div class="wrap heading"><h2>Наши работы</h2>
+      <div class="arrows"><button class="circle prev" aria-label="Предыдущая работа"><svg><use href="#down"/></svg></button><button class="circle next" aria-label="Следующая работа"><svg><use href="#down"/></svg></button></div>
+    </div>
+    <div class="rail" data-reveal>
+      <button class="shot"><span class="frame"><img loading="lazy" src="assets/vw.webp" alt="Передняя оптика Volkswagen"></span>Volkswagen Touareg NF</button>
+      <button class="shot"><span class="frame"><img loading="lazy" src="assets/lexus.webp" alt="Голубой Lexus в студии после работ с оптикой"></span>Lexus</button>
+      <button class="shot"><span class="frame"><img loading="lazy" src="assets/niva.webp" alt="Внедорожник Нива с включёнными фарами"></span>Нива</button>
+      <button class="shot"><span class="frame"><img loading="lazy" src="assets/bmw.webp" alt="Кольца ходовых огней BMW"></span>BMW</button>
+      <button class="shot"><span class="frame"><img loading="lazy" src="assets/gmc.webp" alt="Белый GMC в установочном центре"></span>GMC</button>
+    </div>
+  </section>
+  <section class="matrix" id="matrix">
+    <div class="wrap split">
+      <div class="copy">
+        <h2>MATRIX BI-LED</h2>
+        <p>Мы разработали собственные светодиодные модули ближнего и дальнего света. Внутри вместо привычного отражателя работает матрица светодиодов.</p>
+        <p>Для Volkswagen Touareg NF мы адаптировали модуль под систему Hella Intellect. После замены ксенона сохранили штатное управление дальним светом.</p>
+        <a class="text-link" href="https://ledtechbeams.ru/matrix_2022" target="_blank" rel="noopener">Как устроен модуль<svg><use href="#ne"/></svg></a>
+      </div>
+      <div class="frame" data-reveal><img loading="lazy" src="assets/matrix.webp" alt="Два модуля MATRIX BI-LED крупным планом"></div>
+    </div>
+  </section>
+  <section id="about" class="wrap split block">
+    <div class="frame" data-reveal><img loading="lazy" src="assets/team.webp" alt="Команда LEDTECHBEAMS в мастерской"></div>
+    <div class="copy"><h2>Наша студия</h2>
+      <p>Мы работаем в Звенигороде. Берёмся за всё, от полировки стёкол до проектирования оптики с нуля. Когда для автомобиля нет готовых креплений, моделируем и печатаем детали на 3D-принтере.</p>
+      <p>После разборки собираем фары на новом герметике. Даём два года гарантии от запотевания.</p>
+      <a href="https://t.me/ledtechbeams" class="text-link" target="_blank" rel="noopener">Студия в Telegram<svg><use href="#ne"/></svg></a>
+    </div>
+  </section>
+  <section class="region block">
+    <div class="wrap split">
+      <div class="copy"><h2>Работаем<br> с регионами</h2>
+        <p>Можно отправить нам фары через СДЭК. Заранее согласуем работы и стоимость, зафиксируем состояние оптики при получении и отправим фото и видео ремонта.</p>
+        <a class="text-link" href="https://ledtechbeams.ru/page148978876.html" target="_blank" rel="noopener">Как отправить фары<svg><use href="#ne"/></svg></a>
+      </div>
+      <div class="frame"><img loading="lazy" src="assets/light.webp" alt="Снятая с автомобиля фара на верстаке"></div>
+    </div>
+  </section>
+  <section class="wrap split block faq" id="questions">
+    <h2>Частые вопросы</h2>
+    <div class="rows">
+      <details><summary>Как узнать стоимость?</summary><p>Расскажите, что хотите изменить, укажите марку, модель и год выпуска автомобиля. Если есть фото фар, приложите их к сообщению. Мастер подберёт решение и уточнит цену.</p><button class="text-link" data-quote>Запросить расчёт<svg><use href="#ne"/></svg></button></details>
+      <details><summary>Можно сохранить адаптивный свет?</summary><p>Для ряда систем, включая Hella Intellect второго поколения и Valeo Intellect, у нас есть решения с сохранением штатных функций. Совместимость уточним по вашему автомобилю.</p></details>
+      <details><summary>Что делать, если фары светят тускло?</summary><p>Сначала проверяем стекло и оптику внутри. Если помутнело стекло, может помочь полировка. Если выгорел отражатель, обсудим замену модуля.</p></details>
+      <details><summary>Какую гарантию даёт студия?</summary><p>На герметичность собранных нами фар даём два года гарантии от запотевания. Условия для конкретных комплектующих уточните у мастера.</p></details>
+    </div>
+  </section>
+  <section class="contacts" id="contacts">
+    <div class="wrap split block">
+      <div class="copy">
+        <h2>Контакты</h2>
+        <a href="tel:+79300352075" class="number">+7 (930) 035-20-75</a>
+        <a href="mailto:ledtechbeams@yandex.ru">ledtechbeams@yandex.ru</a>
+        <address>Московская область, Звенигород,<br>территория Маркет</address>
+        <a class="text-link" href="https://yandex.ru/maps/org/ledtechbeams/65308078556/" target="_blank" rel="noopener">Открыть в Яндекс Картах<svg><use href="#ne"/></svg></a>
+        <p>Вт – Пт с 10:00 до 19:00 · Сб с 10:00 до 18:00<br>Перерыв с 13:00 до 15:00<br>Воскресенье по договорённости</p>
+        <button class="cta" data-quote>Рассчитать стоимость<svg><use href="#ne"/></svg></button>
+      </div>
+      <div class="frame" data-reveal><img loading="lazy" src="assets/studio.webp" alt="Вход в студию с оранжевой подсветкой"></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>© LEDTECHBEAMS</span><a href="https://ledtechbeams.ru/politika">Политика конфиденциальности</a><a href="https://ledtechbeams.ru/oferta">Оферта</a><a href="#top" class="back">Наверх<svg><use href="#down"/></svg></a></footer>
+
+<dialog id="quote" aria-labelledby="quote-title">
+  <button class="close circle" aria-label="Закрыть"><svg><use href="#plus"/></svg></button>
+  <h2 id="quote-title">Расчёт стоимости</h2>
+  <p>Укажите автомобиль и задачу. Мы подготовим текст для мастера, а вы сможете отправить его в Telegram или по почте.</p>
+  <form>
+    <label>Марка, модель и год<input id="auto" required maxlength="90" placeholder="Например, BMW X5, 2019" pattern=".*\S.*"></label>
+    <label>Услуга<select id="service"><option>Нужна консультация</option></select></label>
+    <label>Что нужно сделать?<textarea id="note" maxlength="500" rows="3" placeholder="Например, стал тусклым ближний свет"></textarea></label>
+    <button class="cta">Подготовить запрос<svg><use href="#ne"/></svg></button>
+  </form>
+  <div id="draft" hidden>
+    <p class="message"></p>
+    <a class="cta telegram" href="https://t.me/ledtechbeams" target="_blank" rel="noopener">Открыть Telegram<svg><use href="#ne"/></svg></a>
+    <a class="email text-link">Отправить по почте<svg><use href="#ne"/></svg></a>
+    <div class="options"><button class="edit">Изменить</button><button class="copy-text" aria-live="polite">Скопировать текст</button></div>
+  </div>
+</dialog>
+<dialog id="viewer" aria-label="Фотографии работ">
+  <button class="close circle" aria-label="Закрыть"><svg><use href="#plus"/></svg></button>
+  <img alt="">
+  <div class="heading"><strong aria-live="polite"></strong><div class="arrows">
+    <button class="circle prev" aria-label="Предыдущая фотография"><svg><use href="#down"/></svg></button><button class="circle next" aria-label="Следующая фотография"><svg><use href="#down"/></svg></button>
+  </div></div>
+</dialog>
+</body>
+</html>
